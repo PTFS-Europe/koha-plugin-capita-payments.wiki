@@ -1,3 +1,8 @@
+TL:DR
+
+* Koha accountline_id's are sent through to Capita in the `sale/items/itemSummary/reference`, `sale/items/itemSummary/displayableReference` and `sale/items/lineID` fields.
+* Koha transactionGUID is sent through to Capita in the `requestID` field.
+
 For each transaction initiated from Koha we send the following:
 
 ```
