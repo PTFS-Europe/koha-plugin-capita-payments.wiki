@@ -42,7 +42,7 @@ For each transaction initiated from Koha we send the following:
                 amountInMinorUnits => $sum_amountInMinorUnits,
             },
             items => {
-                item => $items
+                item => $items                        # Described in detail below
             }
         }
     }
@@ -50,3 +50,26 @@ For each transaction initiated from Koha we send the following:
 
 For each accountline being paid in Koha via Capita Pay360 we send the following:
 
+```
+{
+    itemSummary => {
+        description => ( $accountline->description )
+        ? $accountline->description
+        : "Description not available",
+        amountInMinorUnits   => $amount,
+        reference            => $accountline->accountlines_id,    # Koha's accountline id for the debt being paid
+        displayableReference => $accountline->accountlines_id,    # Koha's accountline id for the debt being paid
+    },
+    quantity => 1,
+    lineId   => $accountline->accountlines_id,                    # Koha's accountline id for the debt being paid
+    (
+        defined($Pay360FundCode)
+        ? (
+            lgItemDetails => {
+                fundCode => $Pay360FundCode                       # Plugin configuration
+            }
+          )
+       : ()
+      )
+};
+```
