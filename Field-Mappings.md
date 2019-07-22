@@ -1,8 +1,16 @@
-TL:DR
+# TL:DR
+
+## On Invoke
 
 * Koha accountline_id's are sent through to Capita in the `sale/items/itemSummary/reference`, `sale/items/itemSummary/displayableReference` and `sale/items/lineID` fields.
 * Koha transactionGUID is sent through to Capita in the `requestID` field (and is stored as `transaction_guid` in the plugins specific DB table)
 * Capita `scpSimpleInvokeResponse/scpReference` is stored in Koha as `transaction_reference` in the plugin specific DB table
+
+## On Success
+
+* A koha payment accountline is created for the 'transaction' and the accountline_id is added to the plugin-specific DB table row associated with the original `transaction_guid`
+
+# In details
 
 For each transaction initiated from Koha we send the following:
 
