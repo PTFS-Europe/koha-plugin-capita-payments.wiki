@@ -10,7 +10,7 @@
 
 * A koha payment accountline is created for the 'transaction' and the accountline_id is added to the plugin-specific DB table row associated with the original `transaction_guid`
 
-# In details
+# In detail
 
 For each transaction initiated from Koha we send the following:
 
