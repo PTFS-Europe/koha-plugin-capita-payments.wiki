@@ -89,4 +89,6 @@ For each accountline being paid in Koha via Capita Pay360 we send the following:
 ```
 For a successfull transaction we store:
 ```
+my $sth = $dbh->prepare(
+            "UPDATE $table SET accountline_id = ? WHERE transaction_guid = ?");   # credit accountline_id against transaction_guid
 ```
