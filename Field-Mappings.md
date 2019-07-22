@@ -87,3 +87,6 @@ For each accountline being paid in Koha via Capita Pay360 we send the following:
       )
 };
 ```
+For a successfull transaction we store:
+```
+```
